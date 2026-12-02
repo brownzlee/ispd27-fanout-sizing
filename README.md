@@ -13,4 +13,10 @@ The entrant used the December 2 evaluation workflow, the organizer's evaluator a
 | AES | [−0.189107](results/aes/score.json) | [0.215](results/aes/runtimes.json) | 84.86 | [Passed](results/aes/legality.json) |
 | JPEG | [−1.202698](results/jpeg/score.json) | [0.415](results/jpeg/runtimes.json) | 139.15 | [Passed](results/jpeg/legality.json) |
 
+The following runs used the same pinned Docker image and evaluator on Hugging Face CPU XL with 16 vCPUs and 124 GB RAM. Each case passed the organizer's full legality checks and measured both entrant and evaluation time. [Hosted job](https://huggingface.co/jobs/brownzachlee/6b109e29219d723235d520e8)
+
+| Design | Provisional score | Tool seconds | Evaluation seconds | Contest legality |
+| --- | ---: | ---: | ---: | --- |
+| AES-scan | [−5.072904](results/hugging-face/aes-scan/score.json) | [0.374](results/hugging-face/aes-scan/runtimes.json) | 226.70 | [Passed](results/hugging-face/aes-scan/legality.json) |
+
 Run `bash setup.sh` and invoke `run.sh` with the input directory, ASAP7 platform directory, output directory and top-module name. The competition launcher supplies those arguments and validates the resulting design. [Organizer evaluation guide](https://github.com/ABKGroup/ISPD27-Contest/tree/main/evaluator)
