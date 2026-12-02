@@ -4,4 +4,12 @@ This entrant ranks combinational data gates by the number of inputs on the net t
 
 The evaluation workflow runs the organizer's six public cases in its pinned Docker image and saves the score, runtime and legality reports for each case. Scores use provisional contest weights. Organizer judging uses hidden designs.
 
+## Public benchmark results
+
+The entrant used the December 2 evaluation workflow, the organizer's evaluator at `3cbd23a47bbe979049557274f5ece095b658dcdd` and the organizer's `udxs/ispd27:v2` image at `sha256:44e13208c5fd225b5809b01d706e24a001f503387c142299c5426d8e124d6c2b`. Higher scores are better. Each row links to the score, runtime and contest-legality receipts. The table contains completed entrant measurements. [Hosted evaluation](https://github.com/brownzlee/ispd27-fanout-sizing/actions/runs/46970931667)
+
+| Design | Provisional score | Tool seconds | Evaluation seconds | Contest legality |
+| --- | ---: | ---: | ---: | --- |
+| JPEG | [−1.202698](results/jpeg/score.json) | [0.415](results/jpeg/runtimes.json) | 139.15 | [Passed](results/jpeg/legality.json) |
+
 Run `bash setup.sh` and invoke `run.sh` with the input directory, ASAP7 platform directory, output directory and top-module name. The competition launcher supplies those arguments and validates the resulting design. [Organizer evaluation guide](https://github.com/ABKGroup/ISPD27-Contest/tree/main/evaluator)
