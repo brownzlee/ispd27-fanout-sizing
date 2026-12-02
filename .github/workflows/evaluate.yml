@@ -1,0 +1,66 @@
+name: ISPD27 public benchmark evaluation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { design: aes, folder: aes, label: aes }
+          - { design: aes/scan, folder: aes, label: aes-scan }
+          - { design: jpeg, folder: jpeg, label: jpeg }
+          - { design: jpeg/scan, folder: jpeg, label: jpeg-scan }
+          - { design: nyuzi, folder: nyuzi, label: nyuzi }
+          - { design: coralnpu, folder: coralnpu, label: coralnpu }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Make room for the contest image on the disposable runner
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - name: Fetch pinned public design and evaluator
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          git init "$RUNNER_TEMP/contest"
+          git -C "$RUNNER_TEMP/contest" remote add origin https://github.com/ABKGroup/ISPD27-Contest.git
+          git -C "$RUNNER_TEMP/contest" sparse-checkout init --cone
+          git -C "$RUNNER_TEMP/contest" sparse-checkout set evaluator platform "benchmarks/$FOLDER"
+          git -C "$RUNNER_TEMP/contest" -c protocol.version=2 fetch --depth=1 --filter=blob:none origin 3cbd23a47bbe979049557274f5ece095b658dcdd
+          git -C "$RUNNER_TEMP/contest" checkout --detach FETCH_HEAD
+          find "$RUNNER_TEMP/contest/benchmarks/$FOLDER" -name 'input.*.gz' -exec gzip -dk {} \;
+      - name: Run the entrant and score it in the organizer image
+        env:
+          DESIGN: ${{ matrix.design }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/output"
+          docker run --rm --network none --pull=always \
+            -v "$GITHUB_WORKSPACE:/entrant:ro" -v "$RUNNER_TEMP/contest:/contest:ro" -v "$RUNNER_TEMP/output:/out" \
+            -w /contest --entrypoint /bin/bash udxs/ispd27@sha256:44e13208c5fd225b5809b01d706e24a001f503387c142299c5426d8e124d6c2b -ec '
+              export PATH="/opt/oss-cad-suite/bin:/install/OpenROAD/bin:/opt/miniconda3/bin:$PATH"
+              export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/opt/miniconda3/lib"
+              export YOSYS_EXE=/opt/oss-cad-suite/bin/yosys OPENROAD_EXE=/OpenROAD/build/bin/openroad KEPLER_FORMAL_EXE=/usr/local/bin/kepler-formal
+              bash /entrant/setup.sh
+              python3 evaluator/run_submission.py "$1" /out/result -- bash /entrant/run.sh
+              python3 evaluator/score.py --baseline "evaluator/reference_results/$1/baseline.csv" --candidate /out/result/evaluation/summary.csv --reference "evaluator/reference_results/$1/resizer.csv" --runtimes /out/result/evaluation/runtimes.json --output /out/result/evaluation/score.json
+            ' evaluate "$DESIGN"
+      - name: Retain results and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.label }}
+          path: |
+            ${{ runner.temp }}/output/result/*.json
+            ${{ runner.temp }}/output/result/*.log
+            ${{ runner.temp }}/output/result/SUBMISSION_COMPLETE
+            ${{ runner.temp }}/output/result/evaluation/*.json
+            ${{ runner.temp }}/output/result/evaluation/*.csv
+            ${{ runner.temp }}/output/result/evaluation/evaluation.log
+          if-no-files-found: ignore
