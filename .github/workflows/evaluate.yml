@@ -46,7 +46,31 @@ jobs:
             -w /contest --entrypoint /bin/bash udxs/ispd27@sha256:44e13208c5fd225b5809b01d706e24a001f503387c142299c5426d8e124d6c2b -ec '
               export PATH="/opt/oss-cad-suite/bin:/install/OpenROAD/bin:/opt/miniconda3/bin:$PATH"
               export LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}:/usr/lib/x86_64-linux-gnu:/usr/local/lib:/opt/miniconda3/lib"
-              export YOSYS_EXE=/opt/oss-cad-suite/bin/yosys OPENROAD_EXE=/OpenROAD/build/bin/openroad KEPLER_FORMAL_EXE=/usr/local/bin/kepler-formal
+              resolve_tool() {
+                local name="$1" candidate
+                candidate=$(command -v "$name" || true)
+                if test -n "$candidate" && test -x "$candidate"; then
+                  printf "%s\n" "$candidate"
+                  return
+                fi
+                while IFS= read -r candidate; do
+                  test -x "$candidate" || continue
+                  case "$name" in
+                    openroad) "$candidate" -version >/dev/null 2>&1 || continue ;;
+                    yosys) "$candidate" -V >/dev/null 2>&1 || continue ;;
+                  esac
+                  printf "%s\n" "$candidate"
+                  return
+                done < <(find / -xdev -type f -name "$name" -executable 2>/dev/null)
+                echo "Could not find $name in the organizer image" >&2
+                return 1
+              }
+              OPENROAD_EXE=$(resolve_tool openroad)
+              KEPLER_FORMAL_EXE=$(resolve_tool kepler-formal)
+              YOSYS_EXE=$(resolve_tool yosys)
+              export OPENROAD_EXE KEPLER_FORMAL_EXE YOSYS_EXE
+              export PATH="$(dirname "$OPENROAD_EXE"):$(dirname "$KEPLER_FORMAL_EXE"):$(dirname "$YOSYS_EXE"):$PATH"
+              echo "OpenROAD: $OPENROAD_EXE ($("$OPENROAD_EXE" -version)), Yosys: $YOSYS_EXE, Kepler: $KEPLER_FORMAL_EXE"
               bash /entrant/setup.sh
               python3 evaluator/run_submission.py "$1" /out/result -- bash /entrant/run.sh
               python3 evaluator/score.py --baseline "evaluator/reference_results/$1/baseline.csv" --candidate /out/result/evaluation/summary.csv --reference "evaluator/reference_results/$1/resizer.csv" --runtimes /out/result/evaluation/runtimes.json --output /out/result/evaluation/score.json
