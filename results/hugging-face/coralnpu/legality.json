@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "design_legality_passed": true,
+  "complete_contest_legality": true,
+  "runtime_measured": true,
+  "automated_checks_passed": true,
+  "design": "coralnpu",
+  "configuration": "coralnpu_u70c_h50p60",
+  "files_sha256": {
+    "summary.csv": "1e2d4f28022bfa472fa8cf1593888a23513f42b67f317bc58c491eec359bf36c",
+    "metrics.json": "227f44ffba44d07faab4754e411413dd4debf8b3bc40914e6593d2bf1280e4d7",
+    "evaluated.def": "06b0eb3b90b2f22cb929de4fbd3594ded30daf44b9e9df5f76a85b3fe50bff80",
+    "evaluated.v": "3288019a22a65fa8234e7e0babae225a6bb9e4d07c0fbf61c57afa0413ea7b7b",
+    "run_config.json": "7ccbd4df0cb48976f05b9365bb40023fa428303f7f56221d942e7ccd23d01ea5",
+    "structural_validation.json": "6c8c0e77523440f74bb573d9af63497aa41f1507e2218e14ca9110068cf3b1f8",
+    "final_structural_validation.json": "6c8c0e77523440f74bb573d9af63497aa41f1507e2218e14ca9110068cf3b1f8",
+    "submission_validation.json": "8ba35a4885f9bed23be3eff91171f87d28750c8d464e41402f8833a7e3bc7cf3",
+    "evaluation_runtime.json": "e37ea49e8d3c63b71106f33e7c07ae953bf636a90175e9d0558db8c2582ef594",
+    "spef_validation.json": "c89e69972da0f5bf0240f1adb302e546be597ac17e13d53a6737645c2b0b53f7",
+    "runtime_validation.json": "637761fbeb3212ef5aabf2c6d6b760491a097d839f8aa20bfb9aadc68ec2fbc3"
+  },
+  "checks": [
+    "fixed_floorplan_io_pdn_blockages_tracks",
+    "protected_macros_and_cells",
+    "allowed_masters_and_transforms",
+    "clock_tree_and_sink_integrity",
+    "placement_legality",
+    "def_verilog_consistency",
+    "formal_equivalence",
+    "post_routing_integrity",
+    "spef_integrity"
+  ],
+  "note": "Design legality is checked against the packaged contest policy. Tool provenance/originality and final ranking are organizer responsibilities."
+}

@@ -13,7 +13,7 @@ The entrant used the December 2 evaluation workflow, the organizer's evaluator a
 | AES | [−0.189107](results/aes/score.json) | [0.215](results/aes/runtimes.json) | 84.86 | [Passed](results/aes/legality.json) |
 | JPEG | [−1.202698](results/jpeg/score.json) | [0.415](results/jpeg/runtimes.json) | 139.15 | [Passed](results/jpeg/legality.json) |
 
-The following runs used the same pinned Docker image and evaluator on Hugging Face CPU XL with 16 vCPUs and 124 GB RAM. Each case passed the organizer's full legality checks and measured both entrant and evaluation time. [Hosted job](https://huggingface.co/jobs/brownzachlee/6b109e29219d723235d520e8)
+The following runs used the same pinned Docker image and evaluator on Hugging Face CPU XL with 16 vCPUs and 124 GB RAM. Each case passed the organizer's full legality checks and measured both entrant and evaluation time. [Five-design job](https://huggingface.co/jobs/brownzachlee/6b109e29219d723235d520e8) · [CoralNPU job](https://huggingface.co/jobs/brownzachlee/6b10b00a219d723235d54505)
 
 | Design | Provisional score | Tool seconds | Evaluation seconds | Contest legality |
 | --- | ---: | ---: | ---: | --- |
@@ -22,5 +22,6 @@ The following runs used the same pinned Docker image and evaluator on Hugging Fa
 | NyuziProcessor | [−247.369477](results/hugging-face/nyuzi/score.json) | [7.258](results/hugging-face/nyuzi/runtimes.json) | 2464.78 | [Passed](results/hugging-face/nyuzi/legality.json) |
 | AES | [−0.206604](results/hugging-face/aes/score.json) | [0.317](results/hugging-face/aes/runtimes.json) | 173.97 | [Passed](results/hugging-face/aes/legality.json) |
 | JPEG | [−1.229441](results/hugging-face/jpeg/score.json) | [0.971](results/hugging-face/jpeg/runtimes.json) | 388.94 | [Passed](results/hugging-face/jpeg/legality.json) |
+| CoralNPU | [−373.164799](results/hugging-face/coralnpu/score.json) | [19.319](results/hugging-face/coralnpu/runtimes.json) | 11848.33 | [Passed](results/hugging-face/coralnpu/legality.json) |
 
 Run `bash setup.sh` and invoke `run.sh` with the input directory, ASAP7 platform directory, output directory and top-module name. The competition launcher supplies those arguments and validates the resulting design. [Organizer evaluation guide](https://github.com/ABKGroup/ISPD27-Contest/tree/main/evaluator)
