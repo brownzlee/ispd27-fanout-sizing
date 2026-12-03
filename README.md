@@ -21,5 +21,6 @@ The following runs used the same pinned Docker image and evaluator on Hugging Fa
 | JPEG-scan | [−12.805974](results/hugging-face/jpeg-scan/score.json) | [1.130](results/hugging-face/jpeg-scan/runtimes.json) | 667.05 | [Passed](results/hugging-face/jpeg-scan/legality.json) |
 | NyuziProcessor | [−247.369477](results/hugging-face/nyuzi/score.json) | [7.258](results/hugging-face/nyuzi/runtimes.json) | 2464.78 | [Passed](results/hugging-face/nyuzi/legality.json) |
 | AES | [−0.206604](results/hugging-face/aes/score.json) | [0.317](results/hugging-face/aes/runtimes.json) | 173.97 | [Passed](results/hugging-face/aes/legality.json) |
+| JPEG | [−1.229441](results/hugging-face/jpeg/score.json) | [0.971](results/hugging-face/jpeg/runtimes.json) | 388.94 | [Passed](results/hugging-face/jpeg/legality.json) |
 
 Run `bash setup.sh` and invoke `run.sh` with the input directory, ASAP7 platform directory, output directory and top-module name. The competition launcher supplies those arguments and validates the resulting design. [Organizer evaluation guide](https://github.com/ABKGroup/ISPD27-Contest/tree/main/evaluator)
