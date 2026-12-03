@@ -29,6 +29,48 @@ foreach scene $scenes {
 set_scene TC
 source $mcmm_rc_file
 estimate_parasitics -placement
+# Min/max timing paths that traverse the same cell are a coupled decision.
+# Prioritize shared setup bottlenecks and keep cells on short hold paths untouched.
+set block [ord::get_db_block]
+set db [ord::get_db]
+set protected [dict create]
+foreach net [$block getNets] {
+    if {[$net getSigType] eq "CLOCK"} {foreach t [$net getITerms] {dict set protected [[$t getInst] getName] 1}}
+}
+set pressure [dict create]
+set shortpath [dict create]
+foreach scene $scenes {
+    foreach delay {min max} {
+        if {$delay eq "max" && [string match *_test $scene]} {continue}
+        foreach path [find_timing_paths -scenes $scene -path_delay $delay -group_path_count 2400 -endpoint_path_count 1 -slack_max 0] {
+            set seen [dict create]
+            foreach point [get_property $path points] {
+                set pin [get_full_name [get_property $point pin]]
+                set slash [string last "/" $pin]
+                if {$slash<0} {continue}
+                set name [string range $pin 0 $slash-1]
+                if {[dict exists $seen $name]} {continue}
+                dict set seen $name 1
+                if {$delay eq "min"} {dict set shortpath $name 1} else {dict incr pressure $name}
+            }
+        }
+    }
+}
+set swaps 0
+dict for {name visits} $pressure {
+    if {[dict exists $protected $name] || [dict exists $shortpath $name]} {continue}
+    set inst [$block findInst $name]
+    if {$inst eq "NULL"} {continue}
+    set old [[$inst getMaster] getName]
+    if {![regexp {^(AND|OR|XOR|XNOR|NAND|NOR|MAJ|AO|OA|INV|BUF).*_ASAP7_75t_(R|L)$} $old]} {continue}
+    set family [string range $old 0 end-1]
+    set vt [expr {$visits>=3 ? "SL" : "L"}]
+    set new [$db findMaster $family$vt]
+    if {$new eq "NULL" || $new eq [$inst getMaster]} {continue}
+    if {[$inst swapMaster $new]} {incr swaps}
+}
+puts "TIMING_POLICY swapped_critical_cells=$swaps"
+
 # Snapshot interacting paths before editing any net.
 set holds [dict create]
 foreach scene $scenes {

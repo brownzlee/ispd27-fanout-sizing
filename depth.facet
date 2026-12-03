@@ -1,9 +1,7 @@
 (use "priority.facet")
-; Input encodes fast-corner hold debt, then worst setup headroom, both ps.
+; Worst hold debt incurs a direct penalty even when the endpoint is setup-critical.
 (box main (data)
   (let ((debt (u32 data 0)) (room (u32 data 4))
-        (want (div (+ debt 11) 12)) (budget (div room 21)))
-    (case (< want budget)
-      (for (case (< want 10) (for want) (against 10) (unknown 0) (both 0)))
-      (against (case (< budget 10) (for budget) (against 10) (unknown 0) (both 0)))
-      (unknown 0) (both 0))))
+        (want (div (+ debt 14) 10))
+        (limit (case (< room 21) (for 5) (against 12) (unknown 5) (both 5))))
+    (case (< want limit) (for want) (against limit) (unknown 0) (both 0))))
