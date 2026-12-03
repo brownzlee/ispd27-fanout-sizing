@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "design_legality_passed": true,
+  "complete_contest_legality": true,
+  "runtime_measured": true,
+  "automated_checks_passed": true,
+  "design": "nyuzi",
+  "configuration": "nyuzi_u55_h50p60",
+  "files_sha256": {
+    "summary.csv": "9b1fcd1e5ac03736cefc5539d3d3b982e85257493da15b6702ab4f436a9f3093",
+    "metrics.json": "403aee9db3227df9b579a6bab6c102b13e8dce5cdd8a7a3ccbdcedb3a390a2a6",
+    "evaluated.def": "4efcc6bdf1db0ef164c55ed40f3c88eeca5844f0541813ae7095ff06c798217a",
+    "evaluated.v": "27b783212193e7f04310b0a26bcc951c5a20450a62874dec75e92e6158a4c546",
+    "run_config.json": "cbf03de998290e67bf2f339812d29580ecb74f4ddef2693f52b5f88f90e06c0d",
+    "structural_validation.json": "536be4ffd2286fa7539c9315f3bdeeb4b2532448b98b58e11bb2d4ff9efdf8e8",
+    "final_structural_validation.json": "536be4ffd2286fa7539c9315f3bdeeb4b2532448b98b58e11bb2d4ff9efdf8e8",
+    "submission_validation.json": "e8c4e011266d5050e3704c32bc7b208f7a513a9e00fa2fe78971d7775e016dbb",
+    "evaluation_runtime.json": "5f9c710dacce392ea7f00edcb893ae9cfcac2da3fae0e2bce3c3eea087d10720",
+    "spef_validation.json": "e5cbba08a0d250b28cc1436807945334f9e53093971d2122398c3fe3fc3a2ad2",
+    "runtime_validation.json": "eb716104f40f03e5d301dfa8885064c3914a97e648732461318d417f369cc23f"
+  },
+  "checks": [
+    "fixed_floorplan_io_pdn_blockages_tracks",
+    "protected_macros_and_cells",
+    "allowed_masters_and_transforms",
+    "clock_tree_and_sink_integrity",
+    "placement_legality",
+    "def_verilog_consistency",
+    "formal_equivalence",
+    "post_routing_integrity",
+    "spef_integrity"
+  ],
+  "note": "Design legality is checked against the packaged contest policy. Tool provenance/originality and final ranking are organizer responsibilities."
+}
