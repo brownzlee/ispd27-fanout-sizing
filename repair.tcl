@@ -37,6 +37,8 @@ set protected [dict create]
 foreach net [$block getNets] {
     if {[$net getSigType] eq "CLOCK"} {foreach t [$net getITerms] {dict set protected [[$t getInst] getName] 1}}
 }
+set allswaps 0
+for {set pass 0} {$pass < 2} {incr pass} {
 set pressure [dict create]
 set shortpath [dict create]
 foreach scene $scenes {
@@ -58,19 +60,41 @@ foreach scene $scenes {
 }
 set swaps 0
 dict for {name visits} $pressure {
-    if {[dict exists $protected $name] || [dict exists $shortpath $name]} {continue}
+    if {[dict exists $protected $name]} {continue}
+    if {[dict exists $shortpath $name] && $visits<3} {continue}
     set inst [$block findInst $name]
     if {$inst eq "NULL"} {continue}
     set old [[$inst getMaster] getName]
-    if {![regexp {^(AND|OR|XOR|XNOR|NAND|NOR|MAJ|AO|OA|INV|BUF).*_ASAP7_75t_(R|L)$} $old]} {continue}
-    set family [string range $old 0 end-1]
-    set vt [expr {$visits>=3 ? "SL" : "L"}]
+    if {![regexp {^(AND|OR|XOR|XNOR|NAND|NOR|MAJ|AO|OA|INV|BUF).*_ASAP7_75t_(R|L|SL)$} $old]} {continue}
+    regsub {_(R|L|SL)$} $old "_" family
+    set vt SL
     set new [$db findMaster $family$vt]
+    if {$pass>0 && [regexp {^(.*)x([1-9][0-9]*)(_ASAP7_75t_)SL$} $old -> base strength suffix]} {
+        set load 0
+        foreach terminal [$inst getITerms] {
+            if {[[$terminal getMTerm] getIoType] ne "OUTPUT"} {continue}
+            set net [$terminal getNet]
+            if {$net ne "NULL"} {set load [llength [$net getITerms]]}
+        }
+        if {$load>=3 || $visits>=4} {
+            foreach size {2 3 4 5 6 8 10 12} {
+                if {$size<=$strength || $size>2*$strength} {continue}
+                set larger [$db findMaster ${base}x${size}${suffix}SL]
+                if {$larger ne "NULL" && [$larger getHeight]==[[$inst getMaster] getHeight]} {
+                    set new $larger
+                    break
+                }
+            }
+        }
+    }
     if {$new eq "NULL" || $new eq [$inst getMaster]} {continue}
     if {[$inst swapMaster $new]} {incr swaps}
 }
-puts "TIMING_POLICY swapped_critical_cells=$swaps"
+incr allswaps $swaps
+puts "TIMING_POLICY pass=$pass swapped_critical_cells=$swaps"
 
+
+}
 # Snapshot interacting paths before editing any net.
 set holds [dict create]
 set physical_end [dict create]
@@ -160,7 +184,7 @@ while {[gets $file row] >= 0} {
 }
 close $file
 puts "TIMING_PLAN violated_endpoints=[dict size $holds] planned=$planned bound=[dict size $physical_end] inserted_cells=$changes"
-if {$changes>0} {
+if {$changes>0 || $allswaps>0} {
     set geometry $::env(OBS).geometry
     set f [open $geometry w]
     puts $f "w [$master getWidth] [$master getHeight]"
