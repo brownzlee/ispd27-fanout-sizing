@@ -37,20 +37,33 @@ set protected [dict create]
 foreach net [$block getNets] {
     if {[$net getSigType] eq "CLOCK"} {foreach t [$net getITerms] {dict set protected [[$t getInst] getName] 1}}
 }
+# Cache stable physical pin bindings across scenes. STA spellings may escape hierarchy
+# separators differently from OpenDB. Top-level ports do not represent a sizing choice.
+set bterm_type [[lindex [$block getBTerms] 0] getObjectType]
+set path_budget [expr {min(8000,max(2400,int(0.07*[llength [$block getInsts]])))}]
 set allswaps 0
 for {set pass 0} {$pass < 2} {incr pass} {
+set physical_inst [dict create]
 set pressure [dict create]
 set shortpath [dict create]
 foreach scene $scenes {
     foreach delay {min max} {
         if {$delay eq "max" && [string match *_test $scene]} {continue}
-        foreach path [find_timing_paths -scenes $scene -path_delay $delay -group_path_count 2400 -endpoint_path_count 1 -slack_max 0] {
+        set budget [expr {$delay eq "max" ? $path_budget : 2400}]
+        foreach path [find_timing_paths -scenes $scene -path_delay $delay -group_path_count $budget -endpoint_path_count 1 -slack_max 0] {
             set seen [dict create]
             foreach point [get_property $path points] {
-                set pin [get_full_name [get_property $point pin]]
-                set slash [string last "/" $pin]
-                if {$slash<0} {continue}
-                set name [string range $pin 0 $slash-1]
+                set pin [get_property $point pin]
+                if {![dict exists $physical_inst $pin]} {
+                    set obj [sta::sta_to_db_pin $pin]
+                    set id ""
+                    if {$obj ne "NULL" && [$obj getObjectType] ne $bterm_type} {
+                        set id [[$obj getInst] getName]
+                    }
+                    dict set physical_inst $pin $id
+                }
+                set name [dict get $physical_inst $pin]
+                if {$name eq ""} {continue}
                 if {[dict exists $seen $name]} {continue}
                 dict set seen $name 1
                 if {$delay eq "min"} {dict set shortpath $name 1} else {dict incr pressure $name}
@@ -91,7 +104,7 @@ dict for {name visits} $pressure {
     if {[$inst swapMaster $new]} {incr swaps}
 }
 incr allswaps $swaps
-puts "TIMING_POLICY pass=$pass swapped_critical_cells=$swaps"
+puts "TIMING_POLICY pass=$pass observed_pins=[dict size $physical_inst] setup_limit=$path_budget candidate_cells=[dict size $pressure] swapped_critical_cells=$swaps"
 
 
 }
