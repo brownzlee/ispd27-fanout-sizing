@@ -1,0 +1,241 @@
+{
+  "score": 0.5567752611658298,
+  "higher_is_better": true,
+  "status": "provisional",
+  "components": {
+    "ppa": 0.45072443600014606,
+    "hold_penalty": 0.0,
+    "erc_penalty": 0.00968271149316757,
+    "runtime_penalty": -0.07013124376186175,
+    "displacement_penalty": -0.04560229289698954,
+    "overflow_penalty": 0.0
+  },
+  "scenarios": {
+    "BC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.21137103198662532,
+        "setup_wns": 0.10803911355324762,
+        "dynamic_power": -0.0056338028169014035,
+        "leakage_power": -0.020622568093385214,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "TC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.29081568036968164,
+        "setup_wns": 0.2212232532175251,
+        "dynamic_power": -0.0051348793185044955,
+        "leakage_power": -0.02099999999999999,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "WC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.3368761835708369,
+        "setup_wns": 0.26343671616623354,
+        "dynamic_power": -0.006562500000000003,
+        "leakage_power": -0.02063492063492063,
+        "slew": 0.02904813447950271,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "BC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "TC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "WC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.02904813447950271,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    }
+  },
+  "config": {
+    "status": "provisional",
+    "weights": {
+      "setup_tns": 1.0,
+      "setup_wns": 1.0,
+      "dynamic_power": 0.05,
+      "leakage_power": 0.05,
+      "hold_tns": 1.0,
+      "hold_wns": 1.0,
+      "slew": 0.1,
+      "cap": 0.1,
+      "fanout": 0.1,
+      "tool_runtime": 0.05,
+      "flow_runtime": 0.05,
+      "displacement": 0.05,
+      "max_overflow": 1.0,
+      "total_overflow": 1.0
+    },
+    "scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "scan_scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "BC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "epsilon": {
+      "time_ns": 1e-06,
+      "slew_ps": 0.001,
+      "cap_ff": 1e-06,
+      "fanout": 1e-06,
+      "displacement_um": 1e-06,
+      "overflow": 1e-06
+    },
+    "overflow_thresholds": {
+      "max": 0.0,
+      "total": 0.0
+    }
+  },
+  "runtimes": {
+    "tool_s": 23.917783349985257,
+    "flow_s": 143.69086546695326,
+    "reference_tool_s": 151.278,
+    "reference_flow_s": 327.112643575063
+  },
+  "eligibility": "design_and_runtime_checks_passed",
+  "note": "Numerical Section 3.3.1 score only; mandatory legality checks and ranking remain separate.",
+  "design": "aes/scan",
+  "configuration": "aes_p55_h55_scan",
+  "inputs": {
+    "baseline": {
+      "path": "/tmp/contest/evaluator/reference_results/aes/scan/baseline.csv",
+      "sha256": "62f133d3d1f40f1b2cd66bf0f8b2eeb42e6525e7bc0231b01aa740e81f372c61"
+    },
+    "candidate": {
+      "path": "/tmp/ispd-results/aes-scan/evaluation/summary.csv",
+      "sha256": "99f8524deeea3cfe7e6277ebfc52b1cf506cb61137cb98793e0ed7811e19e915"
+    },
+    "reference": {
+      "path": "/tmp/contest/evaluator/reference_results/aes/scan/resizer.csv",
+      "sha256": "97c0710f2db437c888d91c1064774b5442e8e961d3473b5bf7d72b8ccc4fd658"
+    },
+    "config": {
+      "path": "/tmp/contest/evaluator/config/scoring_config.json",
+      "sha256": "c445b1d13acd3f0140c1652686e8f99b30c1da0ffd06a7ab29963a11e4ca4d41"
+    },
+    "runtimes": {
+      "path": "/tmp/ispd-results/aes-scan/evaluation/runtimes.json",
+      "sha256": "762ee2225ce3bba899d2c11741f08a88400713e71c6240dc592099d255b4a3dc"
+    }
+  }
+}
