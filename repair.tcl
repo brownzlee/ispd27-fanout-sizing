@@ -160,7 +160,43 @@ while {[gets $file row] >= 0} {
 }
 close $file
 puts "TIMING_PLAN violated_endpoints=[dict size $holds] planned=$planned bound=[dict size $physical_end] inserted_cells=$changes"
-if {$changes>0} {detailed_placement; check_placement -verbose}
+if {$changes>0} {
+    set geometry $::env(OBS).geometry
+    set f [open $geometry w]
+    puts $f "w [$master getWidth] [$master getHeight]"
+    foreach row [$block getRows] {
+        lassign [$row getOrigin] x y
+        puts $f "r $x $y [$row getSpacing] [$row getSiteCount] [[$row getSite] getHeight] [$row getOrient]"
+    }
+    foreach inst [$block getInsts] {
+        if {[regexp {^tc_hold_([0-9]+)$} [$inst getName] -> ident]} {
+            lassign [$inst getLocation] x y
+            puts $f "n $ident $x $y"
+        } else {
+            set box [$inst getBBox]
+            puts $f "b [$box xMin] [$box yMin] [$box xMax] [$box yMax]"
+        }
+    }
+    foreach obstruction [$block getBlockages] {
+        set box [$obstruction getBBox]
+        puts $f "b [$box xMin] [$box yMin] [$box xMax] [$box yMax]"
+    }
+    close $f
+    exec python3 [file join $::env(ENTRY) sites.py] $geometry $geometry.placements
+    set f [open $geometry.placements r]
+    set reserved 0
+    while {[gets $f line]>=0} {
+        lassign $line ident x y orient
+        set inst [$block findInst tc_hold_$ident]
+        $inst setOrient $orient
+        $inst setLocation $x $y
+        incr reserved
+    }
+    close $f
+    puts "SITE_RESERVATIONS $reserved/$changes"
+    detailed_placement
+    check_placement -verbose
+}
 dict for {inst status} $anchor {$inst setPlacementStatus $status}
 write_def $::env(OUTPUT_DEF)
 set physical {}
