@@ -8,9 +8,13 @@ The two jobs use the organizer's evaluation and scoring programs at `3cbd23a47bb
 
 | Design | Facet score | Prior Python score | Entrant seconds | Flow seconds | Contest legality |
 | --- | ---: | ---: | ---: | ---: | --- |
+| aes | [-0.190361](results/facet-1.3/aes/score.json) | -0.206604 | 0.215 | 91.27 | [Passed](results/facet-1.3/aes/legality.json) |
 | aes-scan | [-5.081733](results/facet-1.3/aes-scan/score.json) | -5.072904 | 0.472 | 284.25 | [Passed](results/facet-1.3/aes-scan/legality.json) |
+| jpeg | [-1.208039](results/facet-1.3/jpeg/score.json) | -1.229441 | 0.615 | 188.73 | [Passed](results/facet-1.3/jpeg/legality.json) |
+| jpeg-scan | [-12.816326](results/facet-1.3/jpeg-scan/score.json) | -12.805974 | 1.380 | 842.45 | [Passed](results/facet-1.3/jpeg-scan/legality.json) |
+| nyuzi | [-247.369365](results/facet-1.3/nyuzi/score.json) | -247.369477 | 9.972 | 2442.21 | [Passed](results/facet-1.3/nyuzi/legality.json) |
 
-1 of 6 public designs have completed scoring and passed formal contest legality. The separate local comparison checked 67 selection cases and all six designs. Both Facet 1.3 native execution and its full VM produced byte-identical DEF and Verilog files to the local reference for every design. [Local comparison](results/facet-1.3/local-parity.json)
+5 of 6 public designs have completed scoring and passed formal contest legality. The separate local comparison checked 67 selection cases and all six designs. Both Facet 1.3 native execution and its full VM produced byte-identical DEF and Verilog files to the local reference for every design. [Local comparison](results/facet-1.3/local-parity.json)
 
 ## Historical Python entrant
 

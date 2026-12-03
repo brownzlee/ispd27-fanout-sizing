@@ -1,0 +1,241 @@
+{
+  "score": -12.816325905363284,
+  "higher_is_better": true,
+  "status": "provisional",
+  "components": {
+    "ppa": 0.048947635879217424,
+    "hold_penalty": 12.96547939731755,
+    "erc_penalty": 4.835018400472215e-05,
+    "runtime_penalty": -0.05025587425588751,
+    "displacement_penalty": -0.04999833200316474,
+    "overflow_penalty": 0.0
+  },
+  "scenarios": {
+    "BC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.018312863509222684,
+        "setup_wns": 0.01914076520888214,
+        "dynamic_power": -0.0001623376623376625,
+        "leakage_power": -0.0003045685279187823,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "TC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.022938012620913543,
+        "setup_wns": 0.04560621799072871,
+        "dynamic_power": -0.00021645021645021667,
+        "leakage_power": -0.0006535947712418282,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "WC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.025069741926689995,
+        "setup_wns": 0.017986578696165205,
+        "dynamic_power": -0.0002608242044861766,
+        "leakage_power": -0.0006134969325153414,
+        "slew": 0.00014505055201416645,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "BC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 50.92673215433624,
+        "hold_wns": 1.8421435590441055,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "TC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 23.355685302709915,
+        "hold_wns": 1.3184454393387937,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "WC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.3498699284762455,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.00014505055201416645,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    }
+  },
+  "config": {
+    "status": "provisional",
+    "weights": {
+      "setup_tns": 1.0,
+      "setup_wns": 1.0,
+      "dynamic_power": 0.05,
+      "leakage_power": 0.05,
+      "hold_tns": 1.0,
+      "hold_wns": 1.0,
+      "slew": 0.1,
+      "cap": 0.1,
+      "fanout": 0.1,
+      "tool_runtime": 0.05,
+      "flow_runtime": 0.05,
+      "displacement": 0.05,
+      "max_overflow": 1.0,
+      "total_overflow": 1.0
+    },
+    "scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "scan_scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "BC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "epsilon": {
+      "time_ns": 1e-06,
+      "slew_ps": 0.001,
+      "cap_ff": 1e-06,
+      "fanout": 1e-06,
+      "displacement_um": 1e-06,
+      "overflow": 1e-06
+    },
+    "overflow_thresholds": {
+      "max": 0.0,
+      "total": 0.0
+    }
+  },
+  "runtimes": {
+    "tool_s": 1.3796472539979732,
+    "flow_s": 842.4535781830054,
+    "reference_tool_s": 376.151,
+    "reference_flow_s": 849.9203723740065
+  },
+  "eligibility": "design_and_runtime_checks_passed",
+  "note": "Numerical Section 3.3.1 score only; mandatory legality checks and ranking remain separate.",
+  "design": "jpeg/scan",
+  "configuration": "jpeg_p55_h35_scan",
+  "inputs": {
+    "baseline": {
+      "path": "/tmp/contest/evaluator/reference_results/jpeg/scan/baseline.csv",
+      "sha256": "13acfaac8921def2ecb9314eb0bdbbe33d015379baf16bafcf147a6ea5015efd"
+    },
+    "candidate": {
+      "path": "/tmp/ispd-results/jpeg-scan/evaluation/summary.csv",
+      "sha256": "b28c0ddab014d486b26973c682f76472f11b175fe4d28ba02d36b0c867f7c981"
+    },
+    "reference": {
+      "path": "/tmp/contest/evaluator/reference_results/jpeg/scan/resizer.csv",
+      "sha256": "663ad086d1dc5ce739fec8b7390ebd359e4937ac1bf8533eac9f5b7861587951"
+    },
+    "config": {
+      "path": "/tmp/contest/evaluator/config/scoring_config.json",
+      "sha256": "c445b1d13acd3f0140c1652686e8f99b30c1da0ffd06a7ab29963a11e4ca4d41"
+    },
+    "runtimes": {
+      "path": "/tmp/ispd-results/jpeg-scan/evaluation/runtimes.json",
+      "sha256": "c60e587c46160f09e49fc25fe121846b142b82f195fa2ec032c8edc4d4d757db"
+    }
+  }
+}

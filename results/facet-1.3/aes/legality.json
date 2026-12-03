@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "design_legality_passed": true,
+  "complete_contest_legality": true,
+  "runtime_measured": true,
+  "automated_checks_passed": true,
+  "design": "aes",
+  "configuration": "aes_p55_h55",
+  "files_sha256": {
+    "summary.csv": "fe63bf74eb641c67288065f62c8ef795d0e4d62e7ed78b37ba032ab8fd00fd3e",
+    "metrics.json": "7dc4f3a3d610144df266ab53e76b7ae32b688a5e9cf560afb24d3f3c9850a542",
+    "evaluated.def": "26c49ff08234216cc5e5a38e8fb84008edc3cf0b83401d01277b571ad4b62380",
+    "evaluated.v": "e1dc7f0797d5a8d9991ff6378892e14fd036b55e91d67ca9b1f498b5df12d9a2",
+    "run_config.json": "b63e60af27ea1db7d0ffc79c291011a08a485d7e65a90e370063252674aea35f",
+    "structural_validation.json": "df413a82c623e6b4e3079c3a404dd3970fa3586b4551b4d2b41411cb0a2b01f0",
+    "final_structural_validation.json": "df413a82c623e6b4e3079c3a404dd3970fa3586b4551b4d2b41411cb0a2b01f0",
+    "submission_validation.json": "48fc4508ddb05ee5dfffb3e1d0e9c6bc804254b045cf9e9dafcc2c2d88cbf134",
+    "evaluation_runtime.json": "ee5ab6fc7d04690324a1453c936da3f70a6027180a06c72e16ebf81a75a3dc50",
+    "spef_validation.json": "98b3e34c32804a50135d548b8ee606e079e3ee29c129771d8a5b6190f798ae54",
+    "runtime_validation.json": "c0e3cffb9920fe2c8bda42896c2b3f476fe7ac0da3e114841a31cf9782b03444"
+  },
+  "checks": [
+    "fixed_floorplan_io_pdn_blockages_tracks",
+    "protected_macros_and_cells",
+    "allowed_masters_and_transforms",
+    "clock_tree_and_sink_integrity",
+    "placement_legality",
+    "def_verilog_consistency",
+    "formal_equivalence",
+    "post_routing_integrity",
+    "spef_integrity"
+  ],
+  "note": "Design legality is checked against the packaged contest policy. Tool provenance/originality and final ranking are organizer responsibilities."
+}
