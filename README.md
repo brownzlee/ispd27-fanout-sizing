@@ -1,10 +1,18 @@
 # Fanout-based threshold selection for ISPD 2027
 
-This entrant ranks combinational data gates by the number of inputs on the net they drive. It replaces a bounded number of high-load regular-threshold gates with their matching low-threshold library variants. The tool updates the DEF and Verilog together and preserves cell locations. It uses the Python standard library.
+Facet 1.3.0 ranks eligible data gates by fanout, protects clock sinks, resolves ties and selects the sizing quota. A Python adapter reads and updates the contest DEF and Verilog files. The submission ships two Linux x86-64 libraries built from this entry's Facet programs using the current native compiler. Run `bash setup.sh` and `bash run.sh INPUT_DIRECTORY PLATFORM_DIRECTORY OUTPUT_DIRECTORY` inside the organizer image. [Evaluated source](https://github.com/brownzlee/ispd27-fanout-sizing/tree/07ef0de82f19eecdc00d87c376d3f97289593014) · [Build fingerprints](results/facet-1.3/build.json) · [Download the entry](https://github.com/brownzlee/ispd27-fanout-sizing/releases/tag/facet-1.3-alpha-preview)
 
-The evaluation workflow runs the organizer's six public cases in its pinned Docker image and saves the score, runtime and legality reports for each case. Scores use provisional contest weights. Organizer judging uses hidden designs.
+## Facet 1.3 public benchmark
 
-## Public benchmark results
+The two jobs use the organizer's evaluation and scoring programs at `3cbd23a47bbe979049557274f5ece095b658dcdd`, the organizer's container at `sha256:44e13208c5fd225b5809b01d706e24a001f503387c142299c5426d8e124d6c2b`, and the same Hugging Face CPU XL class as the prior Python run. Scores are provisional and higher is better. Elapsed flow time includes evaluation. The reference comparison uses the same provider and CPU class. [Five-design job](https://huggingface.co/jobs/brownzachlee/6b1113ed2568543f63dedf3d) · [CoralNPU job](https://huggingface.co/jobs/brownzachlee/6b1113e2219d723235d60ded)
+
+| Design | Facet score | Prior Python score | Entrant seconds | Flow seconds | Contest legality |
+| --- | ---: | ---: | ---: | ---: | --- |
+| aes-scan | [-5.081733](results/facet-1.3/aes-scan/score.json) | -5.072904 | 0.472 | 284.25 | [Passed](results/facet-1.3/aes-scan/legality.json) |
+
+1 of 6 public designs have completed scoring and passed formal contest legality. The separate local comparison checked 67 selection cases and all six designs. Both Facet 1.3 native execution and its full VM produced byte-identical DEF and Verilog files to the local reference for every design. [Local comparison](results/facet-1.3/local-parity.json)
+
+## Historical Python entrant
 
 The entrant used the December 2 evaluation workflow, the organizer's evaluator at `3cbd23a47bbe979049557274f5ece095b658dcdd` and the organizer's `udxs/ispd27:v2` image at `sha256:44e13208c5fd225b5809b01d706e24a001f503387c142299c5426d8e124d6c2b`. Higher scores are better. Each row links to the score, runtime and contest-legality receipts. The table contains completed entrant measurements. [Hosted evaluation](https://github.com/brownzlee/ispd27-fanout-sizing/actions/runs/46970931667)
 

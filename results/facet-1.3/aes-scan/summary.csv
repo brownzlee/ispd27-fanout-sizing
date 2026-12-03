@@ -1,0 +1,7 @@
+design,scenario,corner,resizer,setup_wns_ns,setup_tns_ns,setup_violating_endpoints,hold_wns_ns,hold_tns_ns,hold_violating_endpoints,slew_violation_sum_ps,slew_violation_sum_ps_count,cap_violation_sum_ff,cap_violation_sum_ff_count,fanout_violation_sum,fanout_violation_sum_count,global_routing_overflow,max_global_routing_overflow,runtime_s,average_displacement_um,matched_logic_cells,moved_logic_cells,max_displacement_um,dynamic_power_w,leakage_power_w,area_um2
+aes/scan,aes_p55_h55_scan,BC,0,-0.20337362431006795,-35.355533753165325,283,-0.009469952637712107,-0.31945646256054727,93,0,0,0,0,0,0,0.0,0.0,191.088,0.0,14725,0,0.0,0.28500000000000003,2.6e-05,1729.0422
+aes/scan,aes_p55_h55_scan,BC_test,0,0.0,0.0,0,-0.04232456763101391,-14.307287856111627,558,0,0,0,0,0,0,0.0,0.0,191.088,0.0,14725,0,0.0,0.28500000000000003,2.6e-05,1729.0422
+aes/scan,aes_p55_h55_scan,TC,0,-0.2907903929278793,-48.24685381615314,275,0.0,0.0,0,0,0,0,0,0,0,0.0,0.0,191.088,0.0,14725,0,0.0,0.212,4.05e-05,1729.0422
+aes/scan,aes_p55_h55_scan,TC_test,0,0.0,0.0,0,-0.03727062423590852,-9.234318235890301,506,0,0,0,0,0,0,0.0,0.0,191.088,0.0,14725,0,0.0,0.212,4.05e-05,1729.0422
+aes/scan,aes_p55_h55_scan,WC,0,-0.4564393881109859,-69.74903527083153,265,0.0,0.0,0,1463.620538713,79,0,0,0,0,0.0,0.0,191.088,0.0,14725,0,0.0,0.1769,0.000257,1729.0422
+aes/scan,aes_p55_h55_scan,WC_test,0,0.0,0.0,0,-0.02775328589153728,-3.3890890229733768,306,1463.620538713,79,0,0,0,0,0.0,0.0,191.088,0.0,14725,0,0.0,0.1769,0.000257,1729.0422

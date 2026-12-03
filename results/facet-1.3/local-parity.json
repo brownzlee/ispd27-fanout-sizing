@@ -1,0 +1,144 @@
+{
+  "model": "Facet 1.3.0",
+  "policy_cases": 67,
+  "designs": [
+    {
+      "design": "aes",
+      "reference_sha256": [
+        "f05fa8cef4735afc37fd311244adb6d78cf3343e15847795273504f481501b20",
+        "422f673366edd74303a0486b7b05f5652ca47cedf39aee639021660436ef6917"
+      ],
+      "native": {
+        "seconds": 0.371,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 9214,
+          "changed_masters": 767
+        }
+      },
+      "vm": {
+        "seconds": 1.381,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 9214,
+          "changed_masters": 767
+        }
+      }
+    },
+    {
+      "design": "aes/scan",
+      "reference_sha256": [
+        "5b6bfcb61b7945bae8859eecc68bc5ccd8c8db19fddaaba38b1f2432144993cf",
+        "21d4a6f18378385a1656f73f9f72b6ff0f83115f875d220de90c0123ddcd0543"
+      ],
+      "native": {
+        "seconds": 0.56,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 9214,
+          "changed_masters": 767
+        }
+      },
+      "vm": {
+        "seconds": 1.0,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 9214,
+          "changed_masters": 767
+        }
+      }
+    },
+    {
+      "design": "jpeg",
+      "reference_sha256": [
+        "70484c4cae511ccd8b454afbefb06f1c9132b97624dfad5387dfa72a0d1daaa1",
+        "bcdc672742e83df0b6b6471c7a5bb40dd153bb60b48e68ed97feba5ac6359675"
+      ],
+      "native": {
+        "seconds": 1.094,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 23369,
+          "changed_masters": 1947
+        }
+      },
+      "vm": {
+        "seconds": 2.34,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 23369,
+          "changed_masters": 1947
+        }
+      }
+    },
+    {
+      "design": "jpeg/scan",
+      "reference_sha256": [
+        "51e199a6e9114e82c1bee15f22880b596636611bf37420a16f7a28fbf6dc805d",
+        "c33123dbe51c97adf487e81f1f2750478c6dac4b7292acb96a234554508c689e"
+      ],
+      "native": {
+        "seconds": 1.328,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 23369,
+          "changed_masters": 1947
+        }
+      },
+      "vm": {
+        "seconds": 1.571,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 23369,
+          "changed_masters": 1947
+        }
+      }
+    },
+    {
+      "design": "nyuzi",
+      "reference_sha256": [
+        "a31ef0dd9527929acc2eb5ce19bdaca93386cfdce935989acee914afbd4f5836",
+        "5a76d1c943c11db4197e9d73d468045bf07ad819c5e4dbfa0b3da0b1253d3288"
+      ],
+      "native": {
+        "seconds": 9.913,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 163531,
+          "changed_masters": 13627
+        }
+      },
+      "vm": {
+        "seconds": 6.79,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 163531,
+          "changed_masters": 13627
+        }
+      }
+    },
+    {
+      "design": "coralnpu",
+      "reference_sha256": [
+        "1912713647a40e6685680c2c2fa9ba6bf71df2129912ab1c8dae4c19b74716bb",
+        "64626714cea40abcdd6758298e733c8591b245a381de3f8f2a7aca9e90b7f8e8"
+      ],
+      "native": {
+        "seconds": 26.776,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 857932,
+          "changed_masters": 71494
+        }
+      },
+      "vm": {
+        "seconds": 28.099,
+        "matched": true,
+        "counts": {
+          "eligible_drivers": 857932,
+          "changed_masters": 71494
+        }
+      }
+    }
+  ]
+}
