@@ -73,9 +73,14 @@ puts "TIMING_POLICY swapped_critical_cells=$swaps"
 
 # Snapshot interacting paths before editing any net.
 set holds [dict create]
+set physical_end [dict create]
 foreach scene $scenes {
     foreach path [find_timing_paths -scenes $scene -path_delay min -group_path_count 1000000 -endpoint_path_count 1 -slack_max 0] {
-        set pin [get_full_name [get_property $path endpoint]]
+        set endpoint [get_property $path endpoint]
+        set pin [get_full_name $endpoint]
+        set object [sta::sta_to_db_pin $endpoint]
+        if {$object eq "NULL"} {set object [$block findBTerm $pin]}
+        if {$object ne "NULL"} {dict set physical_end $pin $object}
         set s [get_property $path slack]
         if {![dict exists $holds $pin] || $s<[dict get $holds $pin]} {dict set holds $pin $s}
     }
@@ -110,17 +115,34 @@ foreach net [$block getNets] {
     }
 }
 set changes 0
+set planned 0
+set bterm_type [[lindex [$block getBTerms] 0] getObjectType]
 set file [open $::env(PLAN) r]
 while {[gets $file row] >= 0} {
     lassign [split $row "\t"] pin count
-    set pos [string last "/" $pin]
-    if {$pos<0 || $count<1} {continue}
-    set inst [$block findInst [string range $pin 0 $pos-1]]
-    if {$inst eq "NULL"} {continue}
-    set term [$inst findITerm [string range $pin $pos+1 end]]
-    if {$term eq "NULL" || [[$term getMTerm] getIoType] ne "INPUT"} {continue}
+    incr planned
+    if {$count<1 || ![dict exists $physical_end $pin]} {continue}
+    set term [dict get $physical_end $pin]
     set net [$term getNet]
     if {$net eq "NULL" || [$net getSigType] ne "SIGNAL"} {continue}
+    set output [expr {[$term getObjectType] == $bterm_type}]
+    if {$output} {
+        if {[$term getIoType] ne "OUTPUT" || [llength [$net getBTerms]]!=1} {continue}
+        set drivers {}
+        foreach wire [$net getITerms] {
+            if {[[$wire getMTerm] getIoType] eq "OUTPUT"} {lappend drivers [$wire getInst]}
+        }
+        if {[llength $drivers]!=1} {continue}
+        set inst [lindex $drivers 0]
+        set oldnet $net
+        set internal_name tc_output_${changes}_src
+        if {[$block findNet $internal_name] ne "NULL"} {error "output net collision"}
+        set net [odb::dbNet_create $block $internal_name]
+        foreach wire [$oldnet getITerms] {$wire disconnect; $wire connect $net}
+    } else {
+        if {[[$term getMTerm] getIoType] ne "INPUT"} {continue}
+        set inst [$term getInst]
+    }
     lassign [$inst getLocation] x y
     for {set i 0} {$i<$count} {incr i} {
         set name tc_hold_$changes
@@ -128,17 +150,16 @@ while {[gets $file row] >= 0} {
         set buf [odb::dbInst_create $block $master $name]
         $buf setLocation $x $y
         $buf setPlacementStatus PLACED
-        set added [odb::dbNet_create $block ${name}_n]
+        if {$output && $i==$count-1} {set added $oldnet} else {set added [odb::dbNet_create $block ${name}_n]}
         [$buf findITerm A] connect $net
         [$buf findITerm Y] connect $added
         set net $added
         incr changes
     }
-    $term disconnect
-    $term connect $net
+    if {!$output} {$term disconnect; $term connect $net}
 }
 close $file
-puts "TIMING_PLAN violated_endpoints=[dict size $holds] inserted_cells=$changes"
+puts "TIMING_PLAN violated_endpoints=[dict size $holds] planned=$planned bound=[dict size $physical_end] inserted_cells=$changes"
 if {$changes>0} {detailed_placement; check_placement -verbose}
 dict for {inst status} $anchor {$inst setPlacementStatus $status}
 write_def $::env(OUTPUT_DEF)
