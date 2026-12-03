@@ -1,0 +1,193 @@
+{
+  "score": -373.16355336410027,
+  "higher_is_better": true,
+  "status": "provisional",
+  "components": {
+    "ppa": 0.26184654292421455,
+    "hold_penalty": 373.5204403185084,
+    "erc_penalty": 0.04182036956871559,
+    "runtime_penalty": -0.0868619811999998,
+    "displacement_penalty": -0.049998799852653215,
+    "overflow_penalty": 0.0
+  },
+  "scenarios": {
+    "BC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.3333333333333333,
+      "weighted_terms": {
+        "hold_tns": 813.0141718811572,
+        "hold_wns": 2.430418282468333,
+        "setup_tns": 0.0793771763409863,
+        "setup_wns": 0.09697539146615215,
+        "dynamic_power": -0.00041841004184101386,
+        "leakage_power": -0.000689655172413795,
+        "slew": 0.01620444451597711,
+        "cap": 0.04075973677267342,
+        "fanout": 0.0
+      }
+    },
+    "TC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.3333333333333333,
+      "weighted_terms": {
+        "hold_tns": 303.3618155855716,
+        "hold_wns": 1.5096247681345076,
+        "setup_tns": 0.12053531690708845,
+        "setup_wns": 0.14403502436639215,
+        "dynamic_power": -0.00044593088071348986,
+        "leakage_power": -0.0007900677200902908,
+        "slew": 0.014184520385897357,
+        "cap": 0.04467240150663594,
+        "fanout": 0.0
+      }
+    },
+    "WC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.3333333333333333,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.24529043819375934,
+        "setup_tns": 0.17201664255105087,
+        "setup_wns": 0.17663907689257907,
+        "dynamic_power": -0.0006040268456375844,
+        "leakage_power": -0.0010909090909090907,
+        "slew": -0.035744891028900015,
+        "cap": 0.04538489655386297,
+        "fanout": 0.0
+      }
+    }
+  },
+  "config": {
+    "status": "provisional",
+    "weights": {
+      "setup_tns": 1.0,
+      "setup_wns": 1.0,
+      "dynamic_power": 0.05,
+      "leakage_power": 0.05,
+      "hold_tns": 1.0,
+      "hold_wns": 1.0,
+      "slew": 0.1,
+      "cap": 0.1,
+      "fanout": 0.1,
+      "tool_runtime": 0.05,
+      "flow_runtime": 0.05,
+      "displacement": 0.05,
+      "max_overflow": 1.0,
+      "total_overflow": 1.0
+    },
+    "scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "scan_scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "BC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "epsilon": {
+      "time_ns": 1e-06,
+      "slew_ps": 0.001,
+      "cap_ff": 1e-06,
+      "fanout": 1e-06,
+      "displacement_um": 1e-06,
+      "overflow": 1e-06
+    },
+    "overflow_thresholds": {
+      "max": 0.0,
+      "total": 0.0
+    }
+  },
+  "runtimes": {
+    "tool_s": 43.0753070669889,
+    "flow_s": 10774.358498072004,
+    "reference_tool_s": 21830.641,
+    "reference_flow_s": 41314.749191429
+  },
+  "eligibility": "design_and_runtime_checks_passed",
+  "note": "Numerical Section 3.3.1 score only; mandatory legality checks and ranking remain separate.",
+  "design": "coralnpu",
+  "configuration": "coralnpu_u70c_h50p60",
+  "inputs": {
+    "baseline": {
+      "path": "/tmp/contest/evaluator/reference_results/coralnpu/baseline.csv",
+      "sha256": "abc07f74156b06a702f76073aed6928b7b0b8391e49b705280446a2de5fa9bb5"
+    },
+    "candidate": {
+      "path": "/tmp/ispd-results/coralnpu/evaluation/summary.csv",
+      "sha256": "2fb91e378b389e6155038f8382048cb2fa48e841940050e05dd9d962e5e60496"
+    },
+    "reference": {
+      "path": "/tmp/contest/evaluator/reference_results/coralnpu/resizer.csv",
+      "sha256": "6648ff308a44a28c1d49544a284541b73a9e289b4975583c8375bfe785eadb64"
+    },
+    "config": {
+      "path": "/tmp/contest/evaluator/config/scoring_config.json",
+      "sha256": "c445b1d13acd3f0140c1652686e8f99b30c1da0ffd06a7ab29963a11e4ca4d41"
+    },
+    "runtimes": {
+      "path": "/tmp/ispd-results/coralnpu/evaluation/runtimes.json",
+      "sha256": "f1f7984a3cb394734b7d7a24a22c6b044bb06a6d8c2157e790b12d4336734e14"
+    }
+  }
+}
