@@ -38,9 +38,11 @@ def optimize(inputs, platform, out_def, out_v):
         for record in net_section[1].split(";"):
             if "+ USE CLOCK" in record:
                 protected.update(re.findall(r"\(\s+(\S+)\s+\S+\s+\)", record))
-    ranked = sorted(((-fanout[net], name, old, new) for net, name, old, new in drivers
-                     if fanout[net] >= 2 and name not in protected))
-    candidates = {name: (old, new) for _, name, old, new in ranked[:max(1, len(drivers)//12)]}
+    # Facet receives the fanout of each eligible driver in lexical tie-break order.
+    ordered = sorted(drivers, key=lambda d: (d[1], d[2], d[3]))
+    from facet_policy import selected_rows
+    indices = selected_rows((fanout[net], name in protected) for net, name, _, _ in ordered)
+    candidates = {ordered[i][1]: ordered[i][2:] for i in indices}
     applied = {}
     def physical(match):
         name = match["name"]

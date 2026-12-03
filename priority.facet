@@ -1,0 +1,9 @@
+; One five-byte row holds little-endian fanout and a clock-protection flag.
+(box u32 (data k)
+  (+ (at data k) (* 256 (+ (at data (+ k 1)) (* 256 (+ (at data (+ k 2)) (* 256 (at data (+ k 3)))))))))
+(box priority (loads protected ordinal n)
+  (case (= protected 0)
+    (for (case (>= loads 2)
+      (for (+ (* loads (+ n 1)) (- n ordinal)))
+      (against 0) (unknown 0) (both 0)))
+    (against 0) (unknown 0) (both 0)))

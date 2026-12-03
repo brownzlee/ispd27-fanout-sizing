@@ -1,0 +1,5 @@
+(use "priority.facet")
+(box main (data)
+  (let ((loads (u32 data 0)) (protected (at data 4)) (ordinal (u32 data 5)) (n (u32 data 9))
+        (cutoff (+ (u32 data 13) (* 4294967296 (u32 data 17)))))
+    (case (>= (priority loads protected ordinal n) cutoff) (for 1) (against 0) (unknown 0) (both 0))))
